@@ -18,6 +18,6 @@ Shopizer is writen in Java programming language and uses technologies such as:
    * Spring Security
    * Hibernate
    * JBoss Infinispan
-   *Elasticsearch
+   * Elasticsearch
 
 
