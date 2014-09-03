@@ -1,3 +1,4 @@
 Welcome to the shopizer wiki!
 
 * [What is Shopizer](https://github.com/shopizer-ecommerce/shopizer/wiki/What-is-Shopizer)
+* [Discover-Shopizer] (https://github.com/shopizer-ecommerce/shopizer/wiki/Discover-Shopizer)
