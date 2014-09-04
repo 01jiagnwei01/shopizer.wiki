@@ -78,7 +78,7 @@ With a shell or dos command cd to you unzip source directory.Run the following c
  - Rename the generated war file in /target from sm-shop-SNAPSHOT-*.war to sm-shop.war.
  - Copy the generated war file to your application server. (See how that can be done with [Apache Tomcat](#Apache Tomcat)) 
  
- ## Eclipse Setup
+## Eclipse Setup
  Please follow **[Eclipse-Setup][eclipse-setup]** section to know how to install and configure Eclipse IDE to run the Shopizer web application
 
 
