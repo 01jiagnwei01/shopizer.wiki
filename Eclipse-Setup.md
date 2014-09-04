@@ -8,16 +8,21 @@ Configure Eclipse IDE to run with Apache Maven <br/><br/>
 - Choose Help > Eclipse Marketplace…
 - Search “Maven” in “Find” box.
 - Find “Maven Integration for Eclipse WTP (Juno)”.
-<br/><br/>
+<br/>
 Compile and Build the Project
-<br/><br/>
-`Right-click sm-core > Configure > Convert to Maven Project`<br/>
-`Right-click sm-shop > Configure > Convert to Maven Project`<br/>
-`Right-click sm-core > Run As > Maven clean`<br/>
-`Right-click sm-core > Run As > Maven gerate-sources`<br/>
-`Right-click sm-core > Run As > Maven install`<br/>
-`Right-click sm-shop > Run As > Maven clean`<br/>
-`Right-click sm-shop > Run As > Maven install`<br/>
+<br/>
+
+```xml
+
+Right-click sm-core > Configure > Convert to Maven Project
+Right-click sm-shop > Configure > Convert to Maven Project
+Right-click sm-core > Run As > Maven clean
+Right-click sm-core > Run As > Maven gerate-sources
+Right-click sm-core > Run As > Maven install
+Right-click sm-shop > Run As > Maven clean
+Right-click sm-shop > Run As > Maven install 
+
+```
 
 ## Shopizer Configuration
 Shopizer is configured out of the box with default configurations in order to be ran without having to configure anything. It is recommended to revise the default configurations for production environments.<br/>
@@ -43,12 +48,15 @@ Make sure the file path is a valid existing directory. In this case the configur
 
 ######Configure with MySQL database:
 Log to your MySQL as root and create schema `SALESMANAGER` <br/>
- ```xml
+```xml
+
  mysql>CREATE DATABASE SALESMANAGER;
  mysql>GRANT USAGE, SELECT ON *.* TO @localhost IDENTIFIED BY '' with grant option;
  mysql>GRANT ALL ON SALESMANAGER.* TO @localhost;
  mysql>GRANT FILE ON *.* TO @localhost;
- mysql>FLUSH PRIVILEGES;```
+ mysql>FLUSH PRIVILEGES;
+
+```
  
 ######Note:
 Database and table names are not case sensitive in Windows, and case sensitive in most varieties of Unix-Linux. Consequently MySQL which uses lower case schema and table names will not be able to see the schema and tables which are created upper case in Shopizer. If you get an exception of a table not being found and being displayed in lower case in the error message, you will have to specify this property in `My.cnf`.To resolve the issue set the `lower_case_table_names` to `1` in `My.cnf` configuration file <br/>
@@ -68,38 +76,50 @@ Edit `sm-core/src/main/resources/spring/shopizer-search.xml` and make sure the m
 edit `sm-core/src/main/resources/spring/shopizer-search.xml` and make sure the mode is remote. Also specify the ip address and port of the Elasticsearch cluster <br/>
 
  ```xml
+
  <property name="mode" value="remote"/>
  <property name="clusterHost" value="127.0.0.1"/>
- <property name="clusterPort" value="9300"/>```
+ <property name="clusterPort" value="9300"/>
+
+```
 
 ## Email server configuration
 The email settings can be configured from the admin tool for each specific store. This section allows to create a global email server configuration that can be shared accross multiple store or can be used if individual email servers are not configured from the admin tool.<br/> 
 Edit `sm-core/resources/email.properties`.
 ```xml
+
 server=
 port=
 user=
-password=```
+password=
+```
 
 ##CMS configuration
 Shopizer stores images, files and content in the underlying CMS mplementation which is built on top of JBoss Infinispan. Infinispan is a distributed persistent caching system that can store files on disk or in a database. The content is also distributed across multiple nodes when configured in a cluster.Edit `sm-core/src/main/resources/cms/infinispan_configuration.xml`. <br/>
 Change the file location to the desired path. By default files will be stored in the working directory.
 ```xml
-<property name="location" value="./infinispan/store"/>```
+<property name="location" value="./infinispan/store"/>
+```
 
 ##Application configurations
-  ######Recaptcha configuration:
-  Shopizer uses Recaptcha https://www.google.com/recaptcha/intro/index.html (free) in various online forms such as customer registration form. That component requires a public and private key to be configured. Edit `sm-shop/src/main/webapp/WEB-INF/spring/appServlet/shopizer-properties.xml`.
-  ```xml
+######Recaptcha configuration:
+Shopizer uses Recaptcha https://www.google.com/recaptcha/intro/index.html (free) in various online forms such as customer registration form. That component requires a public and private key to be configured. Edit `sm-shop/src/main/webapp/WEB-INF/spring/appServlet/shopizer-properties.xml`.
+  
+```xml
+
  <prop key="shopizer.recapatcha_public_key">6Lc1Pe0SAAAAADQDlWbv3MYYj7lGEeCEanwC42bv</prop>
-<prop key="shopizer.recapatcha_private_key">6Lc1Pe0SAAAAAFMolDugwnZN9Xe3CnapokqoQjhg</prop>```
+<prop key="shopizer.recapatcha_private_key">6Lc1Pe0SAAAAAFMolDugwnZN9Xe3CnapokqoQjhg</prop>
+```
 
 ######Populate test data:
 It is possible to load test data in the initial startup, that will give an overview on how to configure an online store.Edit `sm-shop/src/main/webapp/WEB-INF/spring/appServlet/shopizer-properties.xml`.
    ```xml
-   <prop key="POPULATE_TEST_DATA">false</prop>```
+
+   <prop key="POPULATE_TEST_DATA">false</prop>
+```
 
 
 
 [setup]: https://github.com/shopizer-ecommerce/shopizer/wiki/Setup
 [h2]:http://www.h2database.com
+
