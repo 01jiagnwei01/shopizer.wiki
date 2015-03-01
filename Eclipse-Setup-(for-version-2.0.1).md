@@ -15,6 +15,7 @@ Compile and Build the Project
 <br/>
 
 Import shopizer project as a maven module project
+
 For this, from eclipse Import – Maven – Existing maven project
 
 Select shopizer and click OK
