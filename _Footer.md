@@ -1,1 +1,1 @@
-© 2010-2014 Shopizer e-commerce open source java framework. 
+Shopizer http://www.shopizer.com
