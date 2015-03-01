@@ -14,13 +14,12 @@ Configure Eclipse IDE to run with Apache Maven <br/><br/>
 Compile and Build the Project
 <br/>
 
-```xml
-
 Import shopizer project as a maven module project
-
 For this, from eclipse Import – Maven – Existing maven project
 
 Select shopizer and click OK
+
+```xml
 
 Build the project
 
