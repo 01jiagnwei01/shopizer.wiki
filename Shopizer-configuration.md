@@ -1,5 +1,7 @@
 ## Shopizer Configuration
-Shopizer is configured out of the box with default configurations in order to be ran without having to configure anything. It is recommended to revise the default configurations for production environments.<br/>
+Shopizer is configured out of the box with default settings in order to be ran without having to configure anything. By default it uses H2 in memory database. an embedded instance of Elasticsearch and a Content management system CMS also running embedded.
+
+It is recommended to revise the default configurations for production environments.<br/>
 The following section describes the configurations:
 
 - [Database configuration](#Database configuration)
@@ -25,12 +27,13 @@ Log to your MySQL as root and create schema `SALESMANAGER` <br/>
 ```xml
 
  mysql>CREATE DATABASE SALESMANAGER;
- mysql>GRANT USAGE, SELECT ON *.* TO @localhost IDENTIFIED BY '' with grant option;
- mysql>GRANT ALL ON SALESMANAGER.* TO @localhost;
- mysql>GRANT FILE ON *.* TO @localhost;
+ mysql>GRANT USAGE, SELECT ON *.* TO 'YOURUSER'@localhost IDENTIFIED BY 'YOURPASSWORD' with grant option;
+ mysql>GRANT ALL ON SALESMANAGER.* TO 'YOURUSER'@localhost;
+ mysql>GRANT FILE ON *.* TO 'YOURUSER'@localhost;
  mysql>FLUSH PRIVILEGES;
 
 ```
+The procedure above will create the required database 'SALESMANAGER', it will also create a user, assign a password and set the required privileges to that user.
  
 ######Note:
 Database and table names are not case sensitive in Windows, and case sensitive in most varieties of Unix-Linux. Consequently MySQL which uses lower case schema and table names will not be able to see the schema and tables which are created upper case in Shopizer. If you get an exception of a table not being found and being displayed in lower case in the error message, you will have to specify this property in `My.cnf`.To resolve the issue set the `lower_case_table_names` to `1` in `My.cnf` configuration file <br/>
@@ -38,7 +41,7 @@ Database and table names are not case sensitive in Windows, and case sensitive i
 
 ##Search configuration
 Search functionality has been implemented on top of Elasticsearch (www.elasticsearch.com).
-Search functionality supports 2 modes; local and remote.
+Search functionality supports 2 modes; **local** and **remote**.
 Local mode is configured by default so that search server runs in the same JVM than the application server running the deployed application. This configuration is only recommended when evaluating the software or when setting up a quick deployment.
 Remote mode is the recommended approach which requires running a seperate server or cluster of Elasticsearch and let the application connect to that cluster.
 
@@ -58,7 +61,7 @@ edit `sm-core/src/main/resources/spring/shopizer-search.xml` and make sure the m
 ```
 
 ## Email server configuration
-The email settings can be configured from the admin tool for each specific store. This section allows to create a global email server configuration that can be shared accross multiple store or can be used if individual email servers are not configured from the admin tool.<br/> 
+The email settings can be configured from the admin tool for each specific store. This section will let you create a global email server configuration that can be shared accross multiple store or can be used if individual email servers are not configured from the admin tool.<br/> 
 Edit `sm-core/resources/email.properties`.
 ```xml
 
@@ -69,13 +72,16 @@ password=
 ```
 
 ##CMS configuration
-Shopizer stores images, files and content in the underlying CMS mplementation which is built on top of JBoss Infinispan. Infinispan is a distributed persistent caching system that can store files on disk or in a database. The content is also distributed across multiple nodes when configured in a cluster.Edit `sm-core/src/main/resources/cms/infinispan_configuration.xml`. <br/>
+Shopizer stores images, files and content in the underlying CMS mplementation which is built on top of JBoss Infinispan. Infinispan is a distributed persistent caching system that can store files on disk or in a database. The content is also distributed across multiple nodes when configured in a cluster mode.Edit `sm-core/src/main/resources/cms/infinispan_configuration.xml`. <br/>
 Change the file location to the desired path. By default files will be stored in the working directory.
 ```xml
 <property name="location" value="./infinispan/store"/>
 ```
 
 ##Application configurations
+
+TODO
+
 ######Recaptcha configuration:
 Shopizer uses Recaptcha https://www.google.com/recaptcha/intro/index.html (free) in various online forms such as customer registration form. That component requires a public and private key to be configured. Edit `sm-shop/src/main/webapp/WEB-INF/spring/appServlet/shopizer-properties.xml`.
   
