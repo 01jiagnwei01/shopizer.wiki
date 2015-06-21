@@ -1,18 +1,6 @@
 # Shopizer Setup and Installation
 
-Shopizer comes in **2 different distributions**:
-
-1. A **[pre-packaged war][download-binary-file]** file ready to be deployed to any JEE servlet container or application server. This approach is perfect for a quick evaluation of the software.
-2. From **[source files][source-file]** which requires a build of the application before being deployed to any JEE servlet container or application server. This is the appropriate approach for deploying to a production environment.
-
-
-## Pre-packaged installation
-This option let you download a pre-packaged war file (web archive) that you can deploy directly on any servlet container or JEE application server. This option will let you evaluate a full pre-built version of the software quickly. This approach should not be considered to run in a production environment.
-
-- Make sure you meet [software requirements](#Software Requirements)
-- Download shopizer [war][download-binary] file from Github
-- Copy the war file to your java application server (see the instructions for [Apache Tomcat](#Apache Tomcat)) <br/><br/>
-[![i1][download-binary]][download-binary-file]
+You can install and run Shopizer from **[source files][source-file]** which requires a build of the application before being deployed to any JEE servlet container or application server. This is the appropriate approach for deploying to a production environment.
 
 ## Installation from source files
 This option let you download source files, configure, build and deploy the application to any servlet container or JEE application server. This option let you configure the software to the target database and other required sub systems. This approach should be used to run in a production environment. 
