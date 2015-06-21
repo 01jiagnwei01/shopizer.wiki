@@ -19,8 +19,7 @@ You should increase Eclipse memory if your ntention is to build the project and 
 - Edit the memory settings in order to support 1024m [-Xms512m -Xmx1024m]
 <br/>
 <br/>
-Compile and Build the Project
-<br/>
+
 
 Import shopizer project as a maven module project
 
