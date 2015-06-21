@@ -14,7 +14,7 @@ This option let you download source files, configure, build and deploy the appli
 
 
 ## Software Requirements
-- Java version 6 or 7
+- Java version 6 or 7. Not yet fully tested with Java 8 but it should work !
 - A [JEE servlet container](#Application server / servlet container) or any JEE application server (see the instructions for [Apache Tomcat](#Apache Tomcat))
 - [Maven](#Apache Maven installation) for building source files.
 
