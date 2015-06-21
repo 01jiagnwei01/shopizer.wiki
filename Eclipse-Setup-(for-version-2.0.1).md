@@ -14,6 +14,7 @@ Configure Eclipse IDE to run with Apache Maven ** Some distributions might alrea
 <br/>
 You should increase Eclipse memory if your ntention is to build the project and run it from inside Eclipse
 <br/>
+<br/>
 - Open eclipse.ini
 - Edit the memory settings in order to support 1024m [-Xms512m -Xmx1024m]
 <br/>
