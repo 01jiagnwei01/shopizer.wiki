@@ -42,9 +42,11 @@ Download Maven from **[Maven website][maven]**.Follow the installation instructi
 - IBM Websphere
 
 ## Apache Tomcat
-Shopizer was tested with Tomcat 6 and Tomcat 7.To run Shopizer on tomcat, please follow these instructions
+Shopizer was tested with Tomcat 6 and Tomcat 7 (It should run with Tomcat 8). To run Shopizer on tomcat, please follow these instructions
 - [Download Apache Tomcat][tomcat]
-- Follow tomcat installation instructions.
+- Follow Tomcat installation instructions.
+- Increase the heap space
+ 
 - Copy `sm-shop.war` to tomcat webapps folder.
 - Start tomcat with following command
 
@@ -56,14 +58,12 @@ Check application logs in `/logs/catalina.out`
 ## Build the application
 With a shell or dos command cd to you unzip source directory.Run the following command (requires [Apache Maven](#Apache Maven installation) installed)
 
-`cd sm-core` <br/>
+`cd shopizer` <br/>
 `mvn clean`<br/>
 `mvn generate-sources //only the first build to generate proxy classes` <br/>
 `mvn install` <br/>
-`cd sm-shop`<br/>
-`mvn clean install`
 
- - Rename the generated war file in /target from sm-shop-SNAPSHOT-*.war to sm-shop.war.
+ - Rename the generated war file in /sm-shop/target from sm-shop-SNAPSHOT-*.war to sm-shop.war.
  - Copy the generated war file to your application server. (See how that can be done with [Apache Tomcat](#Apache Tomcat)) 
  
 ## Eclipse Setup
