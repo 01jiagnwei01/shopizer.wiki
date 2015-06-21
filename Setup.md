@@ -45,7 +45,8 @@ Download Maven from **[Maven website][maven]**.Follow the installation instructi
 Shopizer was tested with Tomcat 6 and Tomcat 7 (It should run with Tomcat 8). To run Shopizer on tomcat, please follow these instructions
 - [Download Apache Tomcat][tomcat]
 - Follow Tomcat installation instructions.
-- Increase the heap space for Windows users edit catalina.bat add set JAVA_OPTS=-Xms1024m -Xmx1024m -XX:MaxPermSize=256m
+- Increase the heap space for Windows users edit catalina.bat add `set JAVA_OPTS=-Xms1024m -Xmx1024m -XX:MaxPermSize=256m`
+- Increase the heap space for Linux users edit catalina.sh add `export JAVA_OPTS="-Xms1024m -Xmx1024m -XX:MaxPermSize=256m"`
 - Copy `sm-shop.war` to tomcat webapps folder.
 - Start tomcat with following command
 
