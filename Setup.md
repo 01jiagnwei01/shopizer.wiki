@@ -77,4 +77,4 @@ With a shell or dos command cd to you unzip source directory.Run the following c
 [maven]:http://maven.apache.org/download.cgi
 [download-binary]: http://umeshawasthi.github.io/shopizer-documentation/images/download.png
 [tomcat]:http://tomcat.apache.org
-[eclipse-setup]:https://github.com/shopizer-ecommerce/shopizer/wiki/Eclipse-Setup
+[eclipse-setup]:https://github.com/shopizer-ecommerce/shopizer/wiki/Eclipse-Setup-(for-version-2.0.1)
