@@ -32,7 +32,7 @@ Select shopizer and click OK
 Build the project
 
 Right-click shopizer > Run As > Maven clean
-Right-click shopizer > Run As > Maven gerate-sources
+Right-click shopizer > Run As > Maven generate-sources
 Right-click shopizer > Run As > Maven install
 
 ```
